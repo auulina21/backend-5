@@ -1,0 +1,66 @@
+<% if @featured_post.present? %>
+  <section class="home-hero">
+    <div class="hero-image-wrap">
+      <%= image_tag post_image(@featured_post, 0), alt: @featured_post.title, class: "hero-image" %>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">Featured</p>
+      <h1>Finding Calm in the Chaos</h1>
+      <p><%= post_excerpt(@featured_post) %></p>
+      <p class="story-meta">by <%= post_author(@featured_post) %> / <%= post_date(@featured_post).upcase %></p>
+      <%= link_to "Read the story", @featured_post, class: "button button-primary" %>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <h2 class="section-title">Featured Article</h2>
+
+    <div class="feature-layout">
+      <article class="feature-card">
+        <%= image_tag post_image(@featured_post, 1), alt: @featured_post.title, class: "feature-image" %>
+
+        <div class="feature-copy">
+          <span class="category-pill"><%= category_label(@featured_post) %></span>
+          <h3><%= link_to @featured_post.title, @featured_post %></h3>
+          <p><%= post_excerpt(@featured_post) %></p>
+          <p class="story-meta"><%= post_author(@featured_post) %> | <%= post_reading_time(@featured_post).upcase %></p>
+          <%= link_to "Read more", @featured_post, class: "button button-outline" %>
+        </div>
+      </article>
+
+      <aside class="category-panel">
+        <h3>Explore by Category</h3>
+        <ul>
+          <% @category_counts.each do |category, count| %>
+            <li>
+              <%= link_to category.presence || "Thoughts", posts_path %>
+              <span><%= count %></span>
+            </li>
+          <% end %>
+        </ul>
+        <%= link_to "View all tags", posts_path, class: "text-link" %>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-block latest-section" id="stories">
+    <div class="section-heading-row">
+      <h2 class="section-title">Latest Stories</h2>
+      <%= link_to "New post", new_post_path, class: "button button-outline button-small" %>
+    </div>
+
+    <div id="posts" class="post-grid">
+      <% (@latest_posts.presence || @posts).each_with_index do |post, index| %>
+        <%= render "post", post: post, index: index + 2 %>
+      <% end %>
+    </div>
+  </section>
+<% else %>
+  <section class="empty-state">
+    <p class="eyebrow">Journal | Eliza Reed</p>
+    <h1>No stories yet</h1>
+    <p>Start the journal by publishing the first article.</p>
+    <%= link_to "Create first post", new_post_path, class: "button button-primary" %>
+  </section>
+<% end %>

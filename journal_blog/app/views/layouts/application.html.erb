@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Journal | Eliza Reed</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <%= link_to root_path, class: "brand" do %>
+          <span>Journal</span>
+          <span class="brand-divider">|</span>
+          <span>Eliza Reed</span>
+        <% end %>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <%= link_to "About", root_path(anchor: "about") %>
+          <%= link_to "Articles", posts_path %>
+          <%= link_to "Stories", posts_path(anchor: "stories") %>
+          <%= link_to "Photos", root_path(anchor: "photos") %>
+          <%= link_to "Search", posts_path, class: "nav-search" %>
+          <%= link_to "New post", new_post_path, class: "button button-accent button-small" %>
+        </nav>
+      </header>
+
+      <% if notice.present? %>
+        <p class="flash flash-notice"><%= notice %></p>
+      <% end %>
+
+      <main>
+        <%= yield %>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <%= link_to "Journal | Eliza Reed", root_path, class: "footer-brand" %>
+          <p>minimalist, copyright © 2026</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <%= link_to "About", root_path(anchor: "about") %>
+          <%= link_to "Stories", posts_path(anchor: "stories") %>
+          <%= link_to "Archive", posts_path %>
+          <%= link_to "Contact", root_path(anchor: "contact") %>
+          <%= link_to "Terms", root_path(anchor: "terms") %>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

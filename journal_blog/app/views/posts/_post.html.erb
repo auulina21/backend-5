@@ -1,0 +1,16 @@
+<article id="<%= dom_id post %>" class="post-card">
+  <%= link_to post, class: "post-card-image-link", aria: { label: post.title } do %>
+    <%= image_tag post_image(post, local_assigns.fetch(:index, 0)), alt: post.title, class: "post-card-image" %>
+  <% end %>
+
+  <div class="post-card-body">
+    <p class="card-kicker"><%= category_label(post) %></p>
+    <h3><%= link_to post.title, post %></h3>
+    <p><%= post_excerpt(post) %></p>
+
+    <div class="card-footer">
+      <span><%= short_post_date(post) %></span>
+      <%= link_to "Read post", post %>
+    </div>
+  </div>
+</article>

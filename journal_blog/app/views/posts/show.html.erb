@@ -1,0 +1,40 @@
+<article class="article-page">
+  <div class="article-hero">
+    <%= image_tag post_image(@post, 0), alt: @post.title, class: "article-hero-image" %>
+  </div>
+
+  <div class="article-shell">
+    <header class="article-header">
+      <span class="category-pill"><%= category_label(@post) %></span>
+      <h1><%= @post.title %></h1>
+      <p><%= post_excerpt(@post) %></p>
+      <p class="story-meta">by <%= post_author(@post) %> / <%= post_date(@post).upcase %> / <%= post_reading_time(@post).upcase %></p>
+    </header>
+
+    <div class="article-layout">
+      <div class="article-content">
+        <% body_paragraphs(@post).each do |paragraph| %>
+          <%= simple_format(paragraph) %>
+        <% end %>
+      </div>
+
+      <aside class="article-actions">
+        <h2>Story Tools</h2>
+        <%= link_to "Back to posts", posts_path, class: "button button-outline" %>
+        <%= link_to "Edit story", edit_post_path(@post), class: "button button-primary" %>
+        <%= button_to "Delete story", @post, method: :delete, class: "button button-danger", form: { data: { turbo_confirm: "Delete this story?" } } %>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<% if @related_posts.present? %>
+  <section class="section-block related-section">
+    <h2 class="section-title">More Stories</h2>
+    <div class="post-grid">
+      <% @related_posts.each_with_index do |post, index| %>
+        <%= render "post", post: post, index: index + 1 %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

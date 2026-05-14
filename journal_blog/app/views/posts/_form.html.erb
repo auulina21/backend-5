@@ -1,0 +1,61 @@
+<%= form_with(model: post, class: "post-form") do |form| %>
+  <% if post.errors.any? %>
+    <div class="form-errors">
+      <h2><%= pluralize(post.errors.count, "error") %> kept this story from being saved</h2>
+      <ul>
+        <% post.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-card">
+    <div class="form-grid">
+      <div class="field field-wide">
+        <%= form.label :title, "Article title" %>
+        <%= form.text_field :title, placeholder: "The Art of Intentional Morning Routines" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :category %>
+        <%= form.text_field :category, placeholder: "Slow Living" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :author %>
+        <%= form.text_field :author, placeholder: "Eliza Reed" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :reading_time, "Reading time" %>
+        <%= form.text_field :reading_time, placeholder: "5 min read" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :published_on, "Publication date" %>
+        <%= form.date_field :published_on %>
+      </div>
+
+      <div class="field field-wide">
+        <%= form.label :image_url, "Image URL" %>
+        <%= form.text_field :image_url, placeholder: "https://images.unsplash.com/..." %>
+      </div>
+
+      <div class="field field-wide">
+        <%= form.label :excerpt %>
+        <%= form.text_area :excerpt, rows: 3, placeholder: "A short calm summary for cards and the article header." %>
+      </div>
+
+      <div class="field field-wide">
+        <%= form.label :body, "Article body" %>
+        <%= form.text_area :body, rows: 12, placeholder: "Write the full story. Use blank lines between paragraphs." %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to "Cancel", post.persisted? ? post_path(post) : posts_path, class: "button button-outline" %>
+      <%= form.submit post.persisted? ? "Update story" : "Publish story", class: "button button-primary" %>
+    </div>
+  </div>
+<% end %>
